@@ -1,0 +1,21 @@
+* {
+    border: 1px  solid red;
+}
+
+.contact__content {
+    max-width: 1100px;
+    background: #FFF;
+    padding: 0px 50px 50px 50px;
+    margin: 0 auto;
+}
+
+.contact__header {
+    text-align: center;
+    width: 500px;
+    margin: 0 auto;
+    padding-top: 5px;
+}
+
+.contact-table__inner {
+    width: 100%;
+}
