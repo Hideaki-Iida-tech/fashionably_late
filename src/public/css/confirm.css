@@ -1,0 +1,101 @@
+/** {
+    border: 1px  solid red;
+}*/
+
+.confirm__content {
+    max-width: 1000px;
+    background: #FFF;
+    padding: 0px 50px 50px 50px;
+    margin: 0 auto;
+}
+
+.confirm__header {
+    text-align: center;
+    width: 500px;
+    margin: 0 auto;
+    padding-top: 5px;
+}
+
+.confirm-table__inner {
+    width: 100%;
+    text-align: left;
+    font-family: sans-serif;
+}
+
+.confirm-table__inner th {
+    width: 300px;
+    height: 50px;
+    border-radius: 1px;
+    padding: 0;
+    border: 1px solid #FFF;
+}
+.confirm-table__inner th p{
+    height: 100%;
+    width: 100%;
+    background: #bba99a;
+    display: flex;
+    align-items: center;
+    padding: 5px 20px;
+    color: #FFF;
+}
+
+.confirm-table__inner td {
+    padding: 0;
+    height: 50px;
+}
+
+.name,
+.gender,
+.email,
+.tel,
+.address,
+.building,
+.category {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 1px;
+    padding: 5px 20px;
+    background: #FFF;
+    border-top: 1px solid #bba99a;
+    border-right: 1px solid #bba99a;
+}
+
+
+.detail{
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 150px;
+    border-radius: 1px;
+    padding: 5px 20px;
+    margin: 0;
+    background: #FFF;
+    border-top: 1px solid #bba99a;
+    border-bottom: 1px solid #bba99a;
+    border-right: 1px solid #bba99a;
+}
+
+.form__button-row {
+    width: 100%;
+    height: 100px;
+    padding: 30px;
+    text-align: center;
+    background: #FFF;
+}
+
+.form__button-submit {
+    background: #827668;
+    color: #fff;
+    border-radius: 1px;
+    width: 90px;
+    height: 35px;
+    cursor: pointer;
+}
+.modify:visited,
+.modify:focus,
+.modify:hover,
+.modify:active {
+    color: #8A8178;
+}

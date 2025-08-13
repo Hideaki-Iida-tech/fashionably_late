@@ -25,3 +25,9 @@ Route::get('admin', function () {
 Route::get('contact', function () {
     return view('contact');
 });
+Route::get('confirm', function () {
+    return view('confirm');
+});
+Route::get('thanks', function () {
+    return view('thanks');
+});

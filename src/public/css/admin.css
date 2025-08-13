@@ -40,7 +40,7 @@
     justify-content: space-between;
     height: 100%;
 }
-.name-address {
+.name-email {
     height: 100%;
     width: 300px;
     border-radius: 1px;
@@ -48,7 +48,7 @@
     background: #FFF;
     padding: 5px 20px;
 }
-.sex {
+.gender {
     height: 100%;
     border-radius: 1px;
     border: 1px solid #8a8178;
@@ -56,7 +56,7 @@
     color: #8A8178;
     
 }
-.categories {
+.category_id {
     height: 100%;
     border-radius: 1px;
     border: 1px solid #8a8178;
@@ -137,3 +137,50 @@
     background: #FFF;
     color: #8A8178;
 }
+
+/* 以下、モーダルウィンドのCSS */
+    dialog {
+        color: #8A8178;
+        font-size: 14px;
+        border: none;
+        border-radius: 12px;
+        padding: 1.25rem;
+        width: 600px;
+        height: 600px;
+    }
+    
+    dialog::backdrop {
+        background: rgba(0, 0, 0, .45);
+    }
+    
+    .modal__header {
+        display: flex;
+        gap: .5rem;
+        justify-content: flex-end;
+    }
+    .modal__table-inner tr {
+        height: 40px;
+    }
+    .modal__table-inner th {
+        padding: 0 20px;
+        text-align: left;
+        font-family: sans-serif;
+        font-weight: bold;
+        width: 200px;
+    }
+    .modal__table-inner td {
+        width: 300px;
+    }
+    .modal__button-row {
+        text-align: center;
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+    .modal__button-delete {
+        background :#b8390c;
+        border: none;
+        border-radius: 1px;
+        color: #FFF;
+        width: 60px;
+        height: 30px;
+    }
