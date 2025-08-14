@@ -19,7 +19,9 @@
                         <p>お名前</p>
                     </th>
                     <td>
-                        <p class="name">山田　太郎</p>
+                        <p class="name">
+                            {{ $contact['last_name'] . '　' . $contact['first_name'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -27,7 +29,11 @@
                         <p>性別</p>
                     </th>
                     <td>
-                        <p class="gender">男性</p>
+
+                        <p class="gender">
+                            {{ $contact['gender_label'] }}
+                        </p>
+
                     </td>
                 </tr>
                 <tr>
@@ -35,7 +41,9 @@
                         <p>メールアドレス</p>
                     </th>
                     <td>
-                        <p class="email">test@example.com</p>
+                        <p class="email">
+                            {{ $contact['email'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -43,7 +51,9 @@
                         <p>電話番号</p>
                     </th>
                     <td>
-                        <p class="tel">08012345678</p>
+                        <p class="tel">
+                            {{ $contact['tel'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -51,7 +61,9 @@
                         <p>住所</p>
                     </th>
                     <td>
-                        <p class="address">東京都渋谷区千駄ヶ谷1-2-3</p>
+                        <p class="address">
+                            {{ $contact['address'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -59,7 +71,9 @@
                         <p>建物名</p>
                     </th>
                     <td>
-                        <p class="building">千駄ヶ谷マンション101</p>
+                        <p class="building">
+                            {{ $contact['building'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -67,7 +81,9 @@
                         <p>お問い合わせの種類</p>
                     </th>
                     <td>
-                        <p class="category">商品の交換について</p>
+                        <p class="category">
+                            {{ $contact['category_content'] }}
+                        </p>
                     </td>
                 </tr>
                 <tr>
@@ -75,11 +91,13 @@
                         <p>お問い合わせ内容</p>
                     </th>
                     <td>
-                        <p class="detail">届いた商品が注文したものではありませんでした。<br />商品の取り換えをお願いします。</p>
+                        <p class="detail">
+                            {{ $contact['detail'] }}
+                        </p>
                     </td>
                 </tr>
             </table>
-            <div class="form__button-row"><button type="submit" class="form__button-submit">送信</button>　　　<a class="modify" href="">修正</a></div>
+            <div class="form__button-row"><button type="submit" class="form__button-submit">送信</button>　　　<a class="modify" href="/contact">修正</a></div>
         </form>
     </div>
 </div>

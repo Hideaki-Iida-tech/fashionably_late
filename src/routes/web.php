@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ContactController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -28,12 +29,16 @@ Route::middleware('auth')->group(function () {
 /*Route::get('admin', function () {
     return view('admin');
 });*/
-Route::get('contact', function () {
+/*Route::get('contact', function () {
     return view('contact');
-});
+});*/
+Route::get('contact', [ContactController::class, 'index']);
+Route::post('contact', [ContactController::class, 'confirm']);
+
 Route::get('confirm', function () {
     return view('confirm');
 });
+
 Route::get('thanks', function () {
     return view('thanks');
 });

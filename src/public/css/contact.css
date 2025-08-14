@@ -94,3 +94,12 @@ table textarea {
     height: 35px;
     cursor: pointer;
 }
+.form__error {
+    padding: 10px 0;
+    background-color: #F00;
+    color: #FFF;
+}
+
+.form__error ul {
+    margin: 0;
+}
