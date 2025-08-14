@@ -13,21 +13,21 @@ use App\Http\Controllers\AuthController;
 |
 */
 
-Route::get('register', function () {
+/*Route::get('register', function () {
     return view('auth/register');
 });
 Route::get('login', function () {
     return view('auth/login');
-});
+});*/
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [AuthController::class, 'index']);
 });
 
 
-Route::get('admin', function () {
+/*Route::get('admin', function () {
     return view('admin');
-});
+});*/
 Route::get('contact', function () {
     return view('contact');
 });

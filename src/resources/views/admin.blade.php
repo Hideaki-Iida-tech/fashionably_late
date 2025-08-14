@@ -62,8 +62,14 @@
                     <td class="button-cell"><button id="openModal" class="form__button-detail" type="button" data-id="{{--DBからidを取得--}}">詳細</button></td>
                 </form>
             </tr>
-            {{--@endforeach--}}
+
         </table>
+    </div>
+    <div class="logout">
+        <form action="/logout" method="post">
+            @csrf
+            <button>ログアウト</button>
+        </form>
     </div>
 </div>
 <dialog id="detailModal">

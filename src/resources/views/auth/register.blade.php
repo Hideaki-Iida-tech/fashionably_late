@@ -27,9 +27,15 @@
                     <div class="form__input--text">
                         <input type="text" name="name" value="{{ old('name') }}" class="input" placeholder="例：山田　太郎" />
                     </div>
+                    @if ($errors->has('name'))
                     <div class="form__error">
-
+                        <ul>
+                            @foreach($errors->get('name') as $error)
+                            <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
+                    @endif
                 </div>
             </div>
             <div class="form__group">
@@ -42,9 +48,15 @@
                     <div class="form__input--text">
                         <input type="email" name="email" value="{{ old('email') }}" class="input" placeholder="例：test@example.com" />
                     </div>
+                    @if ($errors->has('email'))
                     <div class="form__error">
-
+                        <ul>
+                            @foreach($errors->get('email') as $error)
+                            <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
+                    @endif
                 </div>
             </div>
             <div class="form__group">
@@ -57,9 +69,15 @@
                     <div class="form__input--text">
                         <input type="password" name="password" class="input" placeholder="例：coachtech1106" />
                     </div>
+                    @if ($errors->has('password'))
                     <div class="form__error">
-
+                        <ul>
+                            @foreach($errors->get('password') as $error)
+                            <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
                     </div>
+                    @endif
                 </div>
             </div>
             <div class="form__button">
