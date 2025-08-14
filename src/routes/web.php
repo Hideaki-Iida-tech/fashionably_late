@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\AuthController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -19,6 +19,12 @@ Route::get('register', function () {
 Route::get('login', function () {
     return view('auth/login');
 });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', [AuthController::class, 'index']);
+});
+
+
 Route::get('admin', function () {
     return view('admin');
 });

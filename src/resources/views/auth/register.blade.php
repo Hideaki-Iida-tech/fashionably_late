@@ -15,7 +15,8 @@
         </h2>
     </div>
     <div class="register__form">
-        <form class="register__form--inner">
+        <form class="register__form--inner" action="/register" method="post">
+            @csrf
             <div class="form__group">
                 <div class="form__group-title">
                     <span class="form__label--item">
@@ -24,7 +25,7 @@
                 </div>
                 <div class="form__group-content">
                     <div class="form__input--text">
-                        <input type="text" name="name" class="input" placeholder="例：山田　太郎" />
+                        <input type="text" name="name" value="{{ old('name') }}" class="input" placeholder="例：山田　太郎" />
                     </div>
                     <div class="form__error">
 
@@ -39,7 +40,7 @@
                 </div>
                 <div class="form__group-content">
                     <div class="form__input--text">
-                        <input type="text" name="email" class="input" placeholder="例：test@example.com" />
+                        <input type="email" name="email" value="{{ old('email') }}" class="input" placeholder="例：test@example.com" />
                     </div>
                     <div class="form__error">
 
@@ -54,7 +55,7 @@
                 </div>
                 <div class="form__group-content">
                     <div class="form__input--text">
-                        <input type="text" name="password" class="input" placeholder="例：coachtech1106" />
+                        <input type="password" name="password" class="input" placeholder="例：coachtech1106" />
                     </div>
                     <div class="form__error">
 
