@@ -93,9 +93,21 @@
     height: 35px;
     cursor: pointer;
 }
-.modify:visited,
+
+.form__button-back {
+    background: #FFF;
+    color: #827668;
+    border-radius: 1px;
+    border: none;
+    text-decoration: underline;
+    width: 90px;
+    height: 35px;
+    cursor: pointer;
+}
+
+/*.modify:visited,
 .modify:focus,
 .modify:hover,
 .modify:active {
     color: #8A8178;
-}
+}*/

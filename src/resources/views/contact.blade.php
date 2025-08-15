@@ -46,15 +46,15 @@
                     <th>性別 <span class="required">※</span></th>
                     <td>
                         <label class="gender__label">
-                            <input type="radio" name="gender" value="1" checked />
+                            <input type="radio" name="gender" value="1" {{ old('gender') == 1 || old('gender') == null ? 'checked' : '' }} />
                             男性
                         </label>
                         <label class="gender__label">
-                            <input type="radio" name="gender" value="2" />
+                            <input type="radio" name="gender" value="2" {{ old('gender') == 2 ? 'checked' : '' }} />
                             女性
                         </label>
                         <label class="gender__label">
-                            <input type="radio" name="gender" value="3" />
+                            <input type="radio" name="gender" value="3" {{ old('gender') == 3 ? 'checked' : '' }} />
                             その他
                         </label>
                     </td>
@@ -88,10 +88,20 @@
                 </tr>
                 <tr>
                     <th>電話番号 <span class="required">※</span></th>
-                    <td><input type="tel" name="tel1" class="tel" value="{{ old('tel1') }}" placeholder="080" />　-　<input type="tel" name="tel2" class="tel" value="{{ old('tel2') }}" placeholder="1234" />　-　<input type="tel" name="tel3" class="tel" value="{{ old('tel3') }}" placeholder="5678" /></td>
+                    <td>
+                        <input type="tel" name="tel1" class="tel" value="{{ old('tel1') }}" placeholder="080" />
+                        　-　<input type="tel" name="tel2" class="tel" value="{{ old('tel2') }}" placeholder="1234" />
+                        　-　<input type="tel" name="tel3" class="tel" value="{{ old('tel3') }}" placeholder="5678" />
+                    </td>
                 </tr>
+                @php
+                $flag = true;
+                @endphp
                 <tr>
                     @if ($errors->has('tel1'))
+                    @php
+                    $flag = false;
+                    @endphp
                     <td colspan="2" class="form__error">
                         <ul>
                             @foreach($errors->get('tel1') as $error)
@@ -102,7 +112,10 @@
                     @endif
                 </tr>
                 <tr>
-                    @if ($errors->has('tel2'))
+                    @if ($errors->has('tel2') && $flag)
+                    @php
+                    $flag = false;
+                    @endphp
                     <td colspan="2" class="form__error">
                         <ul>
                             @foreach($errors->get('tel2') as $error)
@@ -113,7 +126,7 @@
                     @endif
                 </tr>
                 <tr>
-                    @if ($errors->has('tel3'))
+                    @if ($errors->has('tel3') && $flag)
                     <td colspan="2" class="form__error">
                         <ul>
                             @foreach($errors->get('tel3') as $error)
@@ -155,12 +168,14 @@
                 </tr>
                 <tr>
                     <th>お問い合わせの種類 <span class="required">※</span></th>
-                    <td><select name="category_id" class="category_id">
+                    <td>
+                        <select name="category_id" class="category_id">
                             <option value="0">選択してください</option>
                             @foreach($categories as $category)
-                            <option value="{{ $category['id'] }}">{{ $category['content'] }}</option>
+                            <option value="{{ $category['id'] }}" {{ old('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
                             @endforeach
-                        </select></td>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
                     @if ($errors->has('category_id'))
@@ -175,7 +190,7 @@
                 </tr>
                 <tr>
                     <th>お問い合わせ内容 <span class="required">※</span></th>
-                    <td><textarea name="detail" class="detail" value="{{ old('detail') }}" placeholder="お問い合わせ内容をご記載ください"></textarea></td>
+                    <td><textarea name="detail" class="detail" placeholder="お問い合わせ内容をご記載ください">{{ old('detail') }}</textarea></td>
                 </tr>
                 <tr>
                     @if ($errors->has('detail'))

@@ -35,10 +35,10 @@ Route::middleware('auth')->group(function () {
 Route::get('contact', [ContactController::class, 'index']);
 Route::post('contact', [ContactController::class, 'confirm']);
 
-Route::get('confirm', function () {
+/*Route::get('confirm', function () {
     return view('confirm');
-});
-
+});*/
+Route::post('confirm', [ContactController::class, 'store']);
 Route::get('thanks', function () {
     return view('thanks');
 });

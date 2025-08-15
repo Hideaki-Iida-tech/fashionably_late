@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('css')
-<link rel="stylesheet" href="{{ asset('css/confirm.css') }}">
+<link rel="stylesheet" href="{{ asset('css/confirm.css') }}?v={{ filemtime(public_path('css/confirm.css')) }}">
 @endsection
 @section('link')
 @endsection
@@ -12,7 +12,8 @@
         </h2>
     </div>
     <div class="confirm__table">
-        <form action="">
+        <form action="/confirm" method="post">
+            @csrf
             <table class="confirm-table__inner">
                 <tr>
                     <th>
@@ -22,6 +23,7 @@
                         <p class="name">
                             {{ $contact['last_name'] . '　' . $contact['first_name'] }}
                         </p>
+
                     </td>
                 </tr>
                 <tr>
@@ -33,7 +35,6 @@
                         <p class="gender">
                             {{ $contact['gender_label'] }}
                         </p>
-
                     </td>
                 </tr>
                 <tr>
@@ -97,7 +98,10 @@
                     </td>
                 </tr>
             </table>
-            <div class="form__button-row"><button type="submit" class="form__button-submit">送信</button>　　　<a class="modify" href="/contact">修正</a></div>
+            <div class="form__button-row">
+                <button type="submit" class="form__button-submit" name="action" value="store">送信</button>　　　<button type="submit" class="form__button-back" name="action" value="back">修正</button>
+
+            </div>
         </form>
     </div>
 </div>

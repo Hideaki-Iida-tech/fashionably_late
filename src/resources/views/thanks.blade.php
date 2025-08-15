@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    <form action="">
+    <form action="/contact" method="get">
         <div class="relative">
             <div class="background">Thank You</div>
             <div class="foreground">
