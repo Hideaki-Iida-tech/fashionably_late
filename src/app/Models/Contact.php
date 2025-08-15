@@ -23,4 +23,15 @@ class Contact extends Model
     {
         return $this->belongsTo(Category::class);
     }
+    protected $appends = ['gender_content'];
+
+    public function getGenderContentAttribute(): string
+    {
+        return match ($this->gender) {
+            1 => '男性',
+            2 => '女性',
+            3 => 'その他',
+            default => '',
+        };
+    }
 }

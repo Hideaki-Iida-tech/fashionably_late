@@ -23,6 +23,8 @@ Route::get('login', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [AuthController::class, 'index']);
+    Route::get('search', [AuthController::class, 'search']);
+    Route::post('/', [AuthController::class, 'index']);
 });
 
 

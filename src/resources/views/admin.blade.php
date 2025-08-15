@@ -15,7 +15,8 @@
         </h2>
     </div>
     <div class="admin__menu--upper">
-        <form action="" class="search-form">
+        <form action="/search" class="search-form" method="get">
+            @csrf
             <input type="text" class="name-email" name="name-email" placeholder="名前やメールアドレスを入力してください" />
             <select class="gender" name="gender">
                 <option value="0" selected>性別</option>
@@ -25,23 +26,26 @@
             </select>
             <select name="category_id" class="category_id">
                 <option value="0" selected>お問い合わせの種類</option>
-                {{-- シーダーファイルで
-                1. 商品のお届けについて 
-                2. 商品の交換について
-                3. 商品トラブル
-                4. ショップへのお問い合わせ
-                5. その他--}}
+                @foreach($categories as $category)
+                <option value="{{ $category['id'] }}">{{ $category['content'] }}</option>
+                @endforeach
             </select>
             <input type="date" name="date" class="date" />
             <button class="form__button-search" type="submit">検索</button>
+        </form>
+        <form action="/" method="post">
+            @csrf
             <button class="form__button-reset" type="submit">リセット</button>
         </form>
+
     </div>
     <div class="admin__menu--lower">
         <form class="form__export" action="">
             <button class="form__button-export" type="submit">エクスポート</button>
         </form>
-        {{--ここにページネーションを挿入--}}
+        <div class="paginate-link">
+            {{ $contacts->links() }}
+        </div>
     </div>
     <div class="search-result">
         <table class="search-result__table">
@@ -52,16 +56,18 @@
                 <th>お問い合わせの種類</th>
                 <th></th>
             </tr>
-            {{--@foreach()--}}
+            @foreach($contacts as $contact)
             <tr class="search-result__content">
                 <form class="form-history">
-                    <td>山田　太郎</td>
-                    <td>男性</td>
-                    <td>test@example.com</td>
-                    <td>商品の交換について</td>
-                    <td class="button-cell"><button id="openModal" class="form__button-detail" type="button" data-id="{{--DBからidを取得--}}">詳細</button></td>
+                    <input type="hidden" name="id" value="{{ $contact['id'] }}" />
+                    <td>{{ $contact['last_name'] }}　{{ $contact['first_name'] }}</td>
+                    <td>{{ $contact['gender_content'] }}</td>
+                    <td>{{ $contact['tel']}}</td>
+                    <td>{{ $contact['category']['content']}}</td>
+                    <td class="button-cell"><button class="form__button-detail" type="button" data-id="{{ $contact['id'] }}">詳細</button></td>
                 </form>
             </tr>
+            @endforeach
 
         </table>
     </div>
@@ -130,6 +136,14 @@
 
 <script>
     const modal = document.getElementById('detailModal');
+
+    document.querySelectorAll('.form__button-detail').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            modal.showModal();
+        });
+    });
+
     document.getElementById('openModal').addEventListener('click', () => modal.showModal());
     document.getElementById('closeModal').addEventListener('click', () => {
         modal.close(); // 必要なら modal.close('ok') などで returnValue セット可
