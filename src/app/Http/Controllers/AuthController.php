@@ -69,4 +69,22 @@ class AuthController extends Controller
 
         return view('admin', compact('categories', 'contacts'));
     }
+    public function delete(Request $request)
+    {
+        $id = $request->item_id;
+
+        /*dd([
+            'all'       => $request->all(),
+            'item_id'   => $request->input('item_id'),
+            'item_id_t' => gettype($request->input('item_id')),
+        ]);*/
+
+        if ($id !== '' && $id !== null && $id !== 0) {
+            Contact::find($id)->delete();
+        }
+        $categories = Category::all();
+        $contacts = Contact::with('category')->paginate(7);
+
+        return view('admin', compact('categories', 'contacts'));
+    }
 }

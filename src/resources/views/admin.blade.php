@@ -62,9 +62,23 @@
                     <input type="hidden" name="id" value="{{ $contact['id'] }}" />
                     <td>{{ $contact['last_name'] }}　{{ $contact['first_name'] }}</td>
                     <td>{{ $contact['gender_content'] }}</td>
-                    <td>{{ $contact['tel']}}</td>
+                    <td>{{ $contact['email']}}</td>
                     <td>{{ $contact['category']['content']}}</td>
-                    <td class="button-cell"><button class="form__button-detail" type="button" data-id="{{ $contact['id'] }}">詳細</button></td>
+                    <td class="button-cell">
+                        <button class="form__button-detail" type="button"
+                            data-id="{{ $contact['id'] }}"
+                            data-last-name="{{ $contact['last_name'] }}"
+                            data-first-name="{{ $contact['first_name'] }}"
+                            data-gender-content="{{ $contact['gender_content'] }}"
+                            data-email="{{ $contact['email'] }}"
+                            data-tel="{{ $contact['tel'] }}"
+                            data-address="{{ $contact['address'] }}"
+                            data-building="{{ $contact['building'] }}"
+                            data-category="{{ optional($contact->category)->content }}"
+                            data-detail="{{ $contact['detail'] }}">
+                            詳細
+                        </button>
+                    </td>
                 </form>
             </tr>
             @endforeach
@@ -89,62 +103,81 @@
         <table class="modal__table-inner">
             <tr>
                 <th>住所</th>
-                <td>山田　太郎</td>
+                <td id="m_name"></td>
             </tr>
             <tr>
                 <th>性別</th>
-                <td>男性</td>
+                <td id="m_gender"></td>
             </tr>
             <tr>
                 <th>メールアドレス</th>
-                <td>test@example.com</td>
+                <td id="m_email"></td>
             </tr>
             <tr>
                 <th>電話番号</th>
-                <td>08012345678</td>
+                <td id="m_tel"></td>
             </tr>
             <tr>
                 <th>住所</th>
-                <td></td>
+                <td id="m_address"></td>
             </tr>
             <tr>
                 <th>建物名</th>
-                <td>東京都渋谷区千駄ヶ谷1-2-3</td>
+                <td id="m_building"></td>
             </tr>
             <tr>
                 <th>お問い合わせの種類</th>
-                <td>商品の交換について</td>
+                <td id="m_category"></td>
             </tr>
             <tr>
                 <th>お問い合わせ内容</th>
-                <td>届いた商品が注文した商品ではありませんでした。商品の交換をお願いします。</td>
+                <td id="m_detail"></td>
             </tr>
         </table>
     </div>
 
     <div class="modal__button-row">
-        <form action="">
-            <input type="hidden" name="item_id" value="" form="mainForm" />
+        <form action="/delete" method="post">
+            @csrf
+            <input type="hidden" id="m_itemId" name="item_id" />
 
             <button type="submit" class="modal__button-delete" id="delete">削除</button>
         </form>
-    </div>
-    <div>
-        JavaScriptでのidの取得のコーディングができず、実装できませんでした。
     </div>
 </dialog>
 
 <script>
     const modal = document.getElementById('detailModal');
 
+    const nameEl = document.getElementById('m_name');
+    const genderEl = document.getElementById('m_gender');
+    const emailEl = document.getElementById('m_email');
+    const telEl = document.getElementById('m_tel');
+    const addrEl = document.getElementById('m_address');
+    const bldgEl = document.getElementById('m_building');
+    const catEl = document.getElementById('m_category');
+    const detailEl = document.getElementById('m_detail');
+    const hiddenId = document.getElementById('m_itemId');
+
     document.querySelectorAll('.form__button-detail').forEach((btn) => {
         btn.addEventListener('click', () => {
-            const id = btn.dataset.id;
+
+            const d = btn.dataset;
+
+            nameEl.textContent = `${d.lastName ?? ''}　${d.firstName ?? ''}`;
+            genderEl.textContent = d.genderContent ?? '';
+            emailEl.textContent = d.email ?? '';
+            telEl.textContent = d.tel ?? '';
+            addrEl.textContent = d.address ?? '';
+            bldgEl.textContent = d.building ?? '';
+            catEl.textContent = d.category ?? '';
+            detailEl.textContent = d.detail ?? '';
+
+            hiddenId.value = d.id ?? '';
             modal.showModal();
         });
     });
 
-    document.getElementById('openModal').addEventListener('click', () => modal.showModal());
     document.getElementById('closeModal').addEventListener('click', () => {
         modal.close(); // 必要なら modal.close('ok') などで returnValue セット可
     });
