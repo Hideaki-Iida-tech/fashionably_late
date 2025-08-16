@@ -26,6 +26,7 @@ Route::middleware('auth')->group(function () {
     Route::get('search', [AuthController::class, 'search']);
     Route::post('/', [AuthController::class, 'index']);
     Route::post('delete', [AuthController::class, 'delete']);
+    //Route::post('export', [AuthController::class, 'export']);
 });
 
 

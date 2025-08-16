@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Contact;
+use Symfony\Component\Httpfoundation\StreamedResponse;
+use Illuminate\Support\Facades\Schema;
 
 class AuthController extends Controller
 {
@@ -19,6 +21,22 @@ class AuthController extends Controller
 
     // 検索（GET /search）
     public function search(Request $request)
+    {
+
+        // 5) 結果取得＋クエリ引き継ぎ
+        $categories = Category::all();
+        $contacts   = $this->buildQuery($request)->paginate(7)->appends($request->query());
+
+
+        if ($request->input('action') === 'export') {
+
+            return $this->export($request);
+        }
+
+        return view('admin', compact('categories', 'contacts'));
+    }
+
+    private function buildQuery(Request $request)
     {
         $q = Contact::query()->with('category');
 
@@ -62,13 +80,9 @@ class AuthController extends Controller
         if ($request->filled('date')) {
             $q->whereDate('created_at', $request->input('date')); // 'YYYY-MM-DD'
         }
-
-        // 5) 結果取得＋クエリ引き継ぎ
-        $categories = Category::all();
-        $contacts   = $q->paginate(7)->appends($request->query());
-
-        return view('admin', compact('categories', 'contacts'));
+        return $q->orderBy('id');
     }
+
     public function delete(Request $request)
     {
         $id = $request->item_id;
@@ -86,5 +100,65 @@ class AuthController extends Controller
         $contacts = Contact::with('category')->paginate(7);
 
         return view('admin', compact('categories', 'contacts'));
+    }
+
+    // CSVエクスポート（検索なし=全件、検索あり=絞り込み全件）
+    public function export(Request $request): StreamedResponse
+    {
+        $q = $this->buildQuery($request)->with('category');
+
+        $filename = 'contacts_' . now()->format('Ymd_His') . '.csv';
+        $headers  = [
+            'Content-Type'        => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => "attachment; filename=\"{$filename}\"",
+        ];
+
+        // contactsテーブルの全カラムを動的取得
+        $table   = (new Contact)->getTable();
+        $columns = Schema::getColumnListing($table);
+
+        // 追加で載せたい擬似項目（関連やラベル）
+        $extraHeaders = ['category_content', 'gender_content'];
+
+        return response()->streamDownload(function () use ($q, $columns, $extraHeaders) {
+            $out = fopen('php://output', 'w');
+
+            // Excel対策: UTF-8 BOM
+            fwrite($out, "\xEF\xBB\xBF");
+
+            // ヘッダ
+            fputcsv($out, array_merge($columns, $extraHeaders));
+
+            // 件数が多くてもOKなように分割して書き出し
+            $q->chunkById(500, function ($rows) use ($out, $columns) {
+                foreach ($rows as $c) {
+                    // アクセサがあれば使う
+                    if (method_exists($c, 'getGenderContentAttribute')) {
+                        $c->append('gender_content');
+                    }
+                    // 行データ（全カラム）
+                    $line = [];
+                    foreach ($columns as $col) {
+                        $val = data_get($c, $col);
+                        if ($val instanceof \Carbon\Carbon) {
+                            $val = $val->toDateTimeString();
+                        }
+                        $line[] = $val;
+                    }
+                    // 追加列
+                    $line[] = optional($c->category)->content;
+                    $line[] = $c->gender_content ?? match ((int)$c->gender) {
+                        1 => '男性',
+                        2 => '女性',
+                        3 => 'その他',
+                        default => '',
+                    };
+
+                    fputcsv($out, $line);
+                }
+            });
+
+            fclose($out);
+        }, $filename, $headers);
     }
 }

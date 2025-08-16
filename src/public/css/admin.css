@@ -36,21 +36,27 @@
     width:100%;
     height: 50px;
     padding: 7px 0;
-    gap: 35px;
+    /*gap: 35px;*/
 }
 .search-form {
     display:flex;
-    /*justify-content: space-between;*/
+    justify-content: space-between;
     height: 100%;
     gap: 35px;
+
+    width: 100%/**/
 }
-.name-email {
+/*.name-email {
     height: 100%;
     width: 300px;
     border-radius: 1px;
     border: 1px solid #8A8178;
     background: #FFF;
     padding: 5px 20px;
+}*/
+.name-email {
+    flex: 1 1 280px;
+    min-width: 160px;
 }
 .gender {
     height: 100%;
@@ -61,6 +67,8 @@
     
 }
 .category_id {
+    flex: 0 1 160px;
+    min-width: 120px;
     height: 100%;
     border-radius: 1px;
     border: 1px solid #8a8178;
@@ -68,15 +76,20 @@
     color: #8A8178;
 }
 .date {
+    flex: 0 1 160px;
+    min-width: 120px;
     height: 100%;
     border-radius: 1px;
     border: 1px solid #8a8178;
     background:#EEE;
     color: #8A8178;
 }
+
+
 .form__button-search {
     height: 100%;
     width: 80px;
+    flex: 0 0 auto;
     border-radius: 1px;
     border: 1px solid #8a8178;
     background: #827668;
@@ -85,11 +98,13 @@
 .form__button-reset {
     height: 100%;
     width: 80px;
+    flex: 0 0 auto;
     border-radius: 1px;
     border: 1px solid #8a8178;
     background: #d9c5b5;
     color: #FFF;
 }
+
 .admin__menu--lower {
     display:flex;
     justify-content: space-between;

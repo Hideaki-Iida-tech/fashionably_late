@@ -15,33 +15,35 @@
         </h2>
     </div>
     <div class="admin__menu--upper">
-        <form action="/search" class="search-form" method="get">
+        <form action="/search" id="search-form" class="search-form" method="get">
             @csrf
-            <input type="text" class="name-email" name="name-email" placeholder="名前やメールアドレスを入力してください" />
+            <input type="text" class="name-email" name="name-email" value="{{ request('name-email')}}" placeholder="名前やメールアドレスを入力してください" />
             <select class="gender" name="gender">
-                <option value="0" selected>性別</option>
-                <option value="1">男性</option>
-                <option value="2">女性</option>
-                <option value="3">その他</option>
+                <option value="0" {{ request('gender') == 0 ? 'selected' : '' }}>性別</option>
+                <option value="1" {{ request('gender') == 1 ? 'selected' : '' }}>男性</option>
+                <option value="2" {{ request('gender') == 2 ? 'selected' : '' }}>女性</option>
+                <option value="3" {{ request('gender') == 3 ? 'selected' : '' }}>その他</option>
             </select>
             <select name="category_id" class="category_id">
-                <option value="0" selected>お問い合わせの種類</option>
+                <option value="0" {{ request('category_id') == 0 ? 'selected' : '' }}>お問い合わせの種類</option>
                 @foreach($categories as $category)
-                <option value="{{ $category['id'] }}">{{ $category['content'] }}</option>
+                <option value="{{ $category['id'] }}" {{ request('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
                 @endforeach
             </select>
-            <input type="date" name="date" class="date" />
+            <input type="date" name="date" class="date" value="{{ request('date') }}" />
             <button class="form__button-search" type="submit">検索</button>
+            <button class="form__button-reset" type="submit" form="reset__form">リセット</button>
         </form>
-        <form action="/" method="post">
+        <form action="/" method="post" id="reset__form">
             @csrf
-            <button class="form__button-reset" type="submit">リセット</button>
+            {{--リセットボタンは上のフォームにあり。--}}
         </form>
 
     </div>
     <div class="admin__menu--lower">
-        <form class="form__export" action="">
-            <button class="form__button-export" type="submit">エクスポート</button>
+        <form class="form__export" action="" method="">
+
+            <button class="form__button-export" type="submit" name="action" value="export" form="search-form">エクスポート</button>
         </form>
         <div class="paginate-link">
             {{ $contacts->links() }}
