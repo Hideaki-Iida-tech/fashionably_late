@@ -38,6 +38,10 @@ docker-compose up -d --build
 
 ### MySQL 8.0
 
+## ER 図
+
+![ER図](docs/er/contact.drawio.svg)
+
 ## URL
 
 ### [開発環境：](http://localhost)
