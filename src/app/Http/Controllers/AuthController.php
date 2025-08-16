@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Http\Requests\ContactSearchRequest;
 use App\Models\Category;
 use App\Models\Contact;
 use Symfony\Component\Httpfoundation\StreamedResponse;
@@ -20,7 +21,7 @@ class AuthController extends Controller
     }
 
     // 検索（GET /search）
-    public function search(Request $request)
+    public function search(ContactSearchRequest $request)
     {
 
         // 5) 結果取得＋クエリ引き継ぎ

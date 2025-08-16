@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Laravel\Fortify\Fortify;
+use App\Http\Requests\Auth\LoginRequest as MyLoginRequest;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 
 class FortifyServiceProvider extends ServiceProvider
 {
@@ -21,6 +24,7 @@ class FortifyServiceProvider extends ServiceProvider
     public function register(): void
     {
         //
+        $this->app->bind(\Laravel\Fortify\Http\Requests\LoginRequest::class, \App\Http\Requests\Auth\LoginRequest::class);
     }
 
     /**
@@ -51,6 +55,21 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('login', function (Request $request) {
             $email = (string)$request->email;
             return Limit::perMinute(10)->by($email . $request->ip());
+        });
+        Fortify::authenticateUsing(function (Request $request) {
+            $loginReq = app(MyLoginRequest::class);
+
+            $request->validate($loginReq->rules(), $loginReq->messages());
+
+            $users = User::where('email', $request->input('email'))->get();
+
+            //usersテーブルのemailがユニーク制約を受けていないので、同じemailの人が複数いる可能性があることを前提にコーディングしました。
+            foreach ($users as $user) {
+                if ($user && Hash::check($request->input('password'), $user->password)) {
+                    return $user;
+                }
+            }
+            return null;
         });
     }
 }
