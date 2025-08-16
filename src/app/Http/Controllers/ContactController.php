@@ -75,7 +75,7 @@ class ContactController extends Controller
 
         if ($request->input('action') === 'back') {
 
-            return redirect('contact')->withInput($inputValue);
+            return redirect('/')->withInput($inputValue);
         }
 
         Contact::create($contact);

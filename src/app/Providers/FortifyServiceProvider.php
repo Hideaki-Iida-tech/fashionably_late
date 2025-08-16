@@ -61,14 +61,13 @@ class FortifyServiceProvider extends ServiceProvider
 
             $request->validate($loginReq->rules(), $loginReq->messages());
 
-            $users = User::where('email', $request->input('email'))->get();
+            $user = User::where('email', $request->input('email'))->get();
 
-            //usersテーブルのemailがユニーク制約を受けていないので、同じemailの人が複数いる可能性があることを前提にコーディングしました。
-            foreach ($users as $user) {
-                if ($user && Hash::check($request->input('password'), $user->password)) {
-                    return $user;
-                }
+
+            if ($user && Hash::check($request->input('password'), $user->password)) {
+                return $user;
             }
+
             return null;
         });
     }

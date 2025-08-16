@@ -14,35 +14,26 @@ use App\Http\Controllers\ContactController;
 |
 */
 
-/*Route::get('register', function () {
-    return view('auth/register');
-});
-Route::get('login', function () {
-    return view('auth/login');
-});*/
 
-Route::middleware('auth')->group(function () {
-    Route::get('/', [AuthController::class, 'index']);
-    Route::get('search', [AuthController::class, 'search']);
-    Route::post('/', [AuthController::class, 'index']);
-    Route::post('delete', [AuthController::class, 'delete']);
-    //Route::post('export', [AuthController::class, 'export']);
-});
+//contact
+Route::get('/', [ContactController::class, 'index']);
+Route::post('/', [ContactController::class, 'confirm']);
 
-
-/*Route::get('admin', function () {
-    return view('admin');
-});*/
-/*Route::get('contact', function () {
-    return view('contact');
-});*/
-Route::get('contact', [ContactController::class, 'index']);
-Route::post('contact', [ContactController::class, 'confirm']);
-
-/*Route::get('confirm', function () {
-    return view('confirm');
-});*/
+//confirm
 Route::post('confirm', [ContactController::class, 'store']);
+
+//thanks
 Route::get('thanks', function () {
     return view('thanks');
 });
+
+//admin
+Route::middleware('auth')->group(function () {
+    Route::get('admin', [AuthController::class, 'index']);
+    Route::get('admin/search', [AuthController::class, 'search']);
+    Route::post('admin', [AuthController::class, 'index']);
+    Route::post('admin/delete', [AuthController::class, 'delete']);
+});
+
+//register Fortify既定
+//login Fortify既定

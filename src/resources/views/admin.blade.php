@@ -15,7 +15,7 @@
         </h2>
     </div>
     <div class="admin__menu--upper">
-        <form action="/search" id="search-form" class="search-form" method="get">
+        <form action="admin/search" id="search-form" class="search-form" method="get">
             @csrf
             <input type="text" class="name-email" name="name-email" value="{{ request('name-email')}}" placeholder="名前やメールアドレスを入力してください" />
             <select class="gender" name="gender">
@@ -34,7 +34,7 @@
             <button class="form__button-search" type="submit">検索</button>
             <button class="form__button-reset" type="submit" form="reset__form">リセット</button>
         </form>
-        <form action="/" method="post" id="reset__form">
+        <form action="/admin" method="post" id="reset__form">
             @csrf
             {{--リセットボタンは上のフォームにあり。--}}
         </form>
@@ -139,7 +139,7 @@
     </div>
 
     <div class="modal__button-row">
-        <form action="/delete" method="post">
+        <form action="admin/delete" method="post">
             @csrf
             <input type="hidden" id="m_itemId" name="item_id" />
 

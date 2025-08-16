@@ -12,7 +12,7 @@
         </h2>
     </div>
     <div class="contact__table">
-        <form action="/contact" method="post">
+        <form action="/" method="post">
             @csrf
             <table class="contact-table__inner">
                 <tr>

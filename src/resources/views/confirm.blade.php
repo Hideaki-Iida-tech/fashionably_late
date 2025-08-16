@@ -99,7 +99,8 @@
                 </tr>
             </table>
             <div class="form__button-row">
-                <button type="submit" class="form__button-submit" name="action" value="store">送信</button>　　　<button type="submit" class="form__button-back" name="action" value="back">修正</button>
+                <button type="submit" class="form__button-submit" name="action" value="store">送信</button>　　　
+                <button type="submit" class="form__button-back" name="action" value="back">修正</button>
 
             </div>
         </form>

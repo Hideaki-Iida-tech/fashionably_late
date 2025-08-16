@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 use App\Http\Requests\Auth\RegisterRequest;
+use Symfony\Component\Console\Input\Input;
 
 class CreateNewUser implements CreatesNewUsers
 {
@@ -22,6 +23,8 @@ class CreateNewUser implements CreatesNewUsers
     {
 
         $req = app(RegisterRequest::class);
+
+        $input['email'] = strtolower(trim((string)($input['email'] ?? '')));
 
         Validator::make(
             $input,
