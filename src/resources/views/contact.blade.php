@@ -169,12 +169,14 @@
                 <tr>
                     <th>お問い合わせの種類 <span class="required">※</span></th>
                     <td>
-                        <select name="category_id" class="category_id">
-                            <option value="0">選択してください</option>
-                            @foreach($categories as $category)
-                            <option value="{{ $category['id'] }}" {{ old('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
-                            @endforeach
-                        </select>
+                        <div class="select__wrap">
+                            <select name="category_id" class="category_id">
+                                <option value="0">選択してください</option>
+                                @foreach($categories as $category)
+                                <option value="{{ $category['id'] }}" {{ old('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
+                                @endforeach
+                            </select>
+                        </div>
                     </td>
                 </tr>
                 <tr>

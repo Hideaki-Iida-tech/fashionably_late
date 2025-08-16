@@ -1,6 +1,8 @@
 @extends('layouts.app')
 @section('css')
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+
 @endsection
 @section('link')
 <div class="login-button">
@@ -15,7 +17,7 @@
         </h2>
     </div>
     <div class="admin__menu--upper">
-        <form action="admin/search" id="search-form" class="search-form" method="get">
+        <form action="/admin/search" id="search-form" class="search-form" method="get">
             @csrf
             <input type="text" class="name-email" name="name-email" value="{{ request('name-email')}}" placeholder="名前やメールアドレスを入力してください" />
             <select class="gender" name="gender">
@@ -45,8 +47,8 @@
 
             <button class="form__button-export" type="submit" name="action" value="export" form="search-form">エクスポート</button>
         </form>
-        <div class="paginate-link">
-            {{ $contacts->links() }}
+        <div class="paginate-link d-flex my-2 small">
+            {{ $contacts->links('pagination::bootstrap-4') }}
         </div>
     </div>
     <div class="search-result">

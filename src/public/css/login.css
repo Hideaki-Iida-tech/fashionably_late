@@ -15,6 +15,13 @@
     width: 100%;
 }
 
+.register-button a:visited,
+.register-button a:focus,
+.register-button a:hover,
+.register-button a:active {
+    color: #8A8178;
+}
+
 .form__group-content {
     margin-bottom: 20px;
 }

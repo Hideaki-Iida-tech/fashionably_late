@@ -103,3 +103,26 @@ table textarea {
 .form__error ul {
     margin: 0;
 }
+.select__wrap {
+    position: relative;
+    display: inline-block;
+}
+.select__wrap select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 2.2rem;
+}
+select::-ms-expand {
+    display: none;
+}
+.select__wrap::after {
+    content: "";
+    position:absolute;
+    right: 2%;
+    top: 25%;
+
+    border :15px solid transparent;
+    border-top: 15px solid #827668;
+    pointer-events:none;
+}

@@ -61,7 +61,7 @@ class FortifyServiceProvider extends ServiceProvider
 
             $request->validate($loginReq->rules(), $loginReq->messages());
 
-            $user = User::where('email', $request->input('email'))->get();
+            $user = User::where('email', $request->input('email'))->first();
 
 
             if ($user && Hash::check($request->input('password'), $user->password)) {

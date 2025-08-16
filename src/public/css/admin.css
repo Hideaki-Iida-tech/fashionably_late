@@ -2,6 +2,10 @@
     border: 1px  solid red;
 }*/
 
+body {
+    color: #8A8178;
+    font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
 
 .login-button {
     background: #EEE;
@@ -17,6 +21,20 @@
     width: 100%;
 }
 
+.login-button a:visited,
+.login-button a:focus,
+.login-button a:hover,
+.login-button a:active {
+    color: #8A8178;
+}
+
+
+.pagination .page-item.active .page-link {
+    background-color: #827668;
+    /* 好きな色 */
+    border-color: #8b6d5c;
+    color: #fff;
+}
 .admin__content {
     max-width: 1100px;
     background: #FFF;
@@ -122,6 +140,9 @@
     height: 100%;
     background: #ede9e6;
     color: #8A8178;
+}
+.search-result {
+    margin-top: 30px;
 }
 .search-result__table {
     font-family: sans-serif;
