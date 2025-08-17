@@ -5,8 +5,11 @@
 
 @endsection
 @section('link')
-<div class="login-button">
-    <a href="/login">login</a>
+<div>
+    <form action="/logout" method="post">
+        @csrf
+        <button type="submit" class="logout-button">logout</button>
+    </form>
 </div>
 @endsection
 @section('content')
@@ -20,18 +23,22 @@
         <form action="/admin/search" id="search-form" class="search-form" method="get">
             @csrf
             <input type="text" class="name-email" name="name-email" value="{{ request('name-email')}}" placeholder="名前やメールアドレスを入力してください" />
-            <select class="gender" name="gender">
-                <option value="0" {{ request('gender') == 0 ? 'selected' : '' }}>性別</option>
-                <option value="1" {{ request('gender') == 1 ? 'selected' : '' }}>男性</option>
-                <option value="2" {{ request('gender') == 2 ? 'selected' : '' }}>女性</option>
-                <option value="3" {{ request('gender') == 3 ? 'selected' : '' }}>その他</option>
-            </select>
-            <select name="category_id" class="category_id">
-                <option value="0" {{ request('category_id') == 0 ? 'selected' : '' }}>お問い合わせの種類</option>
-                @foreach($categories as $category)
-                <option value="{{ $category['id'] }}" {{ request('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
-                @endforeach
-            </select>
+            <div class="select__wrap">
+                <select name="gender" class="gender">
+                    <option value="0" {{ request('gender') == 0 ? 'selected' : '' }}>性別</option>
+                    <option value="1" {{ request('gender') == 1 ? 'selected' : '' }}>男性</option>
+                    <option value="2" {{ request('gender') == 2 ? 'selected' : '' }}>女性</option>
+                    <option value="3" {{ request('gender') == 3 ? 'selected' : '' }}>その他</option>
+                </select>
+            </div>
+            <div class="select__wrap">
+                <select name="category_id" class="category_id">
+                    <option value="0" {{ request('category_id') == 0 ? 'selected' : '' }}>お問い合わせの種類</option>
+                    @foreach($categories as $category)
+                    <option value="{{ $category['id'] }}" {{ request('category_id') == $category['id'] ? 'selected' : '' }}>{{ $category['content'] }}</option>
+                    @endforeach
+                </select>
+            </div>
             <input type="date" name="date" class="date" value="{{ request('date') }}" />
             <button class="form__button-search" type="submit">検索</button>
             <button class="form__button-reset" type="submit" form="reset__form">リセット</button>
@@ -89,17 +96,11 @@
 
         </table>
     </div>
-    <div class="logout">
-        <form action="/logout" method="post">
-            @csrf
-            <button>ログアウト</button>
-        </form>
-    </div>
 </div>
 <dialog id="detailModal">
     <form method="dialog">
         <div class="modal__header">
-            <button type="button" id="closeModal" class="modal__close" aria-label="閉じる">×</button>
+            <button type="button" id="closeModal" class="modal__close" aria-label="閉じる">✕</button>
         </div>
 
     </form>
@@ -141,7 +142,7 @@
     </div>
 
     <div class="modal__button-row">
-        <form action="admin/delete" method="post">
+        <form action="/admin/delete" method="post">
             @csrf
             <input type="hidden" id="m_itemId" name="item_id" />
 
