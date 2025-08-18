@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\Schema;
 
 class AuthController extends Controller
 {
-    //
+    //adminページを表示するときのメソッド
     public function index()
     {
         $categories = Category::all();
@@ -21,24 +21,31 @@ class AuthController extends Controller
     }
 
     // 検索（GET /search）
+    // adminページで検索ボタン、エクスポートボタンが押された時にコールされるメソッド
     public function search(ContactSearchRequest $request)
     {
 
         // 5) 結果取得＋クエリ引き継ぎ
+        // 検索結果を表示する際、お問い合わせの種類を表示するために、categoriesテーブルの全レコードを取得
         $categories = Category::all();
+        // admin画面に入力された検索条件に従って、合致するレコードをcontatsテーブルから取得
+        // 7件ずつのページネーションを設定、クエリを引き継ぎ
         $contacts   = $this->buildQuery($request)->paginate(7)->appends($request->query());
 
-
+        // エクスポートボタンが押されている場合のみ、exportメソッドをコール
         if ($request->input('action') === 'export') {
 
             return $this->export($request);
         }
-
+        // 検索結果と、カテゴリーデータを送信して、adiminページを表示
         return view('admin', compact('categories', 'contacts'));
     }
-
+    // 検索機能、エクスポート機能を使用するときにコールされるメソッド
+    // admin画面から送信された検索条件を元にEloquentビルダを作成
+    // インスタンスを返す
     private function buildQuery(Request $request)
     {
+        // contactsテーブルのEloquentビルダ―を作成。categoriesテーブルとともに取得
         $q = Contact::query()->with('category');
 
         // 1) 名前 or メールのキーワード
@@ -83,9 +90,10 @@ class AuthController extends Controller
         }
         return $q->orderBy('id');
     }
-
+    // モーダルウィンドウで削除ボタンが押された時に、コールされるメソッド
     public function delete(Request $request)
     {
+        // モーダルウインドウのhiddenに設定されたitem_idを取得
         $id = $request->item_id;
 
         /*dd([
@@ -94,21 +102,28 @@ class AuthController extends Controller
             'item_id_t' => gettype($request->input('item_id')),
         ]);*/
 
+        // $idが有効な場合のみ$idのレコードを削除
         if ($id !== '' && $id !== null && $id !== 0) {
             Contact::find($id)->delete();
         }
+
+        // categoriesテーブルからすべてのレコードを読み込み
         $categories = Category::all();
+        // contactsテーブルからカテゴリ情報も一緒に取得し、1ページ7件ずつページネーションする
         $contacts = Contact::with('category')->paginate(7);
 
+        //読み込んだcategoriesテーブルとcontactsテーブルの内容をadminページに送信して、表示
         return view('admin', compact('categories', 'contacts'));
     }
 
     // CSVエクスポート（検索なし=全件、検索あり=絞り込み全件）
     public function export(Request $request): StreamedResponse
     {
+        // categoriesテーブルのレコードとともに、検索条件に従って、contactsテーブルのEloquentsビルダを取得
         $q = $this->buildQuery($request)->with('category');
-
+        // エクスポート先のファイル名を設定
         $filename = 'contacts_' . now()->format('Ymd_His') . '.csv';
+        // エクスポートするデータのヘッダを設定
         $headers  = [
             'Content-Type'        => 'text/csv; charset=UTF-8',
             'Content-Disposition' => "attachment; filename=\"{$filename}\"",

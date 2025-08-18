@@ -33,6 +33,7 @@ Route::middleware('auth')->group(function () {
     Route::get('admin/search', [AuthController::class, 'search']);
     Route::post('admin', [AuthController::class, 'index']);
     Route::post('admin/delete', [AuthController::class, 'delete']);
+    Route::get('admin/delete', [AuthController::class, 'index']);
 });
 
 //register Fortify既定

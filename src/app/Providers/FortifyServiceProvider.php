@@ -23,7 +23,7 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // loginページの入力時に適用されるフォームリクエストをFortify既定のものから、自作のものへ差し替え
         $this->app->bind(\Laravel\Fortify\Http\Requests\LoginRequest::class, \App\Http\Requests\Auth\LoginRequest::class);
     }
 
@@ -46,28 +46,33 @@ class FortifyServiceProvider extends ServiceProvider
         RateLimiter::for('two-factor', function (Request $request) {
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });*/
+        // 表示するregister画面の設定
         Fortify::registerView(function () {
             return view('auth.register');
         });
+        // 表示するlogin画面の設定
         Fortify::loginView(function () {
             return view('auth.login');
         });
+        // ログイン時のリトライを10回に制限
         RateLimiter::for('login', function (Request $request) {
             $email = (string)$request->email;
             return Limit::perMinute(10)->by($email . $request->ip());
         });
+        // 自作のフォームリクエストをしようしたログイン認証処理
         Fortify::authenticateUsing(function (Request $request) {
+            // 自作のフォームリクエストクラスのインスタンスを取得
             $loginReq = app(MyLoginRequest::class);
-
+            // 自作のフォームリクエストに基づいてヴァリデーションを実施
             $request->validate($loginReq->rules(), $loginReq->messages());
-
+            // usersテーブルから入力したemailと一致するレコードを取得
             $user = User::where('email', $request->input('email'))->first();
 
-
+            //取得したmodelインストランスがnullではなく、usersテーブルのpasswordと入力したパスワードが一致すれば、取得したmodelインスタンスを返す
             if ($user && Hash::check($request->input('password'), $user->password)) {
                 return $user;
             }
-
+            // 該当するmodelインスタンスがない場合、nullを返す。
             return null;
         });
     }

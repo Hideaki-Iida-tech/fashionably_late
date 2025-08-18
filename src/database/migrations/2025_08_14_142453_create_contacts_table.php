@@ -15,6 +15,7 @@ class CreateContactsTable extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
+            // 外部キーの設定
             $table->foreignId('category_id')->constrained()->cascadeOnDelete();
             $table->string('first_name', 255);
             $table->string('last_name', 255);

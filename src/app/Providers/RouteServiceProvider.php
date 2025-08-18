@@ -17,6 +17,7 @@ class RouteServiceProvider extends ServiceProvider
      *
      * @var string
      */
+    // ログイン時のルートを/adminに設定
     public const HOME = '/admin';
 
     /**

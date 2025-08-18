@@ -19,13 +19,15 @@ class CreateNewUser implements CreatesNewUsers
      *
      * @param  array<string, string>  $input
      */
+
+    // registerページのヴァリデーションを自作のフォームリクエストに差し替えるために、メソッドを書き換え
     public function create(array $input): User
     {
-
+        // 自作のフォームリクエストのインスタンスを取得
         $req = app(RegisterRequest::class);
-
+        // 入力されたメールアドレスを小文字に変換
         $input['email'] = strtolower(trim((string)($input['email'] ?? '')));
-
+        // 自作のフォームリクエストのルールとメッセージを適用
         Validator::make(
             $input,
             /*[

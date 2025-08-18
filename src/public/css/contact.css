@@ -103,7 +103,10 @@ table textarea {
 .form__error ul {
     margin: 0;
 }
+
+/* selectの下向き矢印の変更関係 */
 .select__wrap {
+    height: 100%;
     position: relative;
     display: inline-block;
 }
