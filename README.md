@@ -32,7 +32,8 @@ docker-compose exec php bash
 
 2.
 
-```composer install
+```
+composer install
 
 ```
 
